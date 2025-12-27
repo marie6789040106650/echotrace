@@ -26,7 +26,14 @@ class VoiceMessageService {
       StreamController<String>.broadcast();
 
   static const _sampleRate = 24000;
-  static const _assetsSilk = 'assets/silk_v3_decoder.exe';
+  
+  String get _assetsSilk => Platform.isWindows 
+      ? 'assets/silk_v3_decoder.exe' 
+      : 'assets/silk_v3_decoder';
+
+  String get _silkFileName => Platform.isWindows 
+      ? 'silk_v3_decoder.exe' 
+      : 'silk_v3_decoder';
 
   Stream<String> get decodeFinishedStream => _decodeFinishedController.stream;
 
@@ -219,9 +226,14 @@ class VoiceMessageService {
 
     final silkPath = await _ensureBinary(
       assetPath: _assetsSilk,
-      fileName: 'silk_v3_decoder.exe',
+      fileName: _silkFileName,
       binDir: binDir,
     );
+    
+    // Ensure executable permission on macOS/Linux
+    if (!Platform.isWindows) {
+      await Process.run('chmod', ['+x', silkPath]);
+    }
 
     return _BinaryPaths(silkDecoder: silkPath);
   }

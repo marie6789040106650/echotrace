@@ -98,6 +98,7 @@ flutter:
     - assets/HarmonyOS_SansSC/
     - assets/dll/
     - assets/silk_v3_decoder.exe
+    - assets/silk_v3_decoder
 
   
   # 自定义字体配置
